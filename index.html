@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - Toko Klantong Nana</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #fff5f7;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            background-image: linear-gradient(to bottom right, #fff5f7, #ffeaf0);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #ff66a3;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(255, 102, 163, 0.2);
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .payment-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .payment-method {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 5px solid #ff66a3;
+        }
+
+        .payment-method:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 102, 163, 0.15);
+        }
+
+        .method-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            color: #ff66a3;
+        }
+
+        .method-icon {
+            font-size: 1.8rem;
+            margin-right: 15px;
+            background-color: #ffeaf0;
+            padding: 12px;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .method-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .payment-details {
+            margin-top: 15px;
+        }
+
+        .detail-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #ff66a3;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .detail-value {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #333;
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            background-color: #ff66a3;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .copy-btn:hover {
+            background-color: #ff3385;
+        }
+
+        .qris-section {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .qris-title {
+            color: #ff66a3;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qris-title i {
+            margin-right: 10px;
+        }
+
+        .qris-img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            border: 1px solid #eee;
+            max-height: 300px;
+        }
+
+        .instructions {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-top: 20px;
+        }
+
+        .instructions h3 {
+            color: #ff66a3;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .instructions ol {
+            padding-left: 20px;
+        }
+
+        .instructions li {
+            margin-bottom: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            color: #ff66a3;
+            font-size: 0.9rem;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: none;
+            z-index: 1000;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .payment-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .method-title {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-shopping-bag"></i>
+            </div>
+            <h1>Toko Klantong Nana</h1>
+            <p>Silakan pilih metode pembayaran yang tersedia</p>
+        </div>
+
+        <div class="payment-container">
+            <div class="payment-method">
+                <div class="method-header">
+                    <div class="method-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <div class="method-title">DANA</div>
+                </div>
+                <div class="payment-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Nomor DANA</span>
+                        <span class="detail-value" id="dana-number">085169922985</span>
+                        <button class="copy-btn" onclick="copyToClipboard('dana-number', 'Nomor DANA')">
+                            <i class="fas fa-copy"></i> Salin Nomor
+                        </button>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Atas Nama</span>
+                        <span class="detail-value">USR</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="payment-method">
+                <div class="method-header">
+                    <div class="method-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="method-title">GOPAY</div>
+                </div>
+                <div class="payment-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Nomor GOPAY</span>
+                        <span class="detail-value" id="gopay-number">085169922985</span>
+                        <button class="copy-btn" onclick="copyToClipboard('gopay-number', 'Nomor GOPAY')">
+                            <i class="fas fa-copy"></i> Salin Nomor
+                        </button>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Atas Nama</span>
+                        <span class="detail-value">TOKO KLANTONG NANA</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="qris-section">
+            <div class="qris-title">
+                <i class="fas fa-qrcode"></i> QRIS
+            </div>
+            <img src="https://aliceecdn.vercel.app/file/edca595dd4.jpg" alt="QRIS Payment" class="qris-img">
+            <p style="margin-top: 15px; color: #666;">Scan QRIS di atas untuk pembayaran</p>
+        </div>
+
+        <div class="instructions">
+            <h3><i class="fas fa-info-circle"></i> Cara Pembayaran</h3>
+            <ol>t
+                <li>Pilih salah satu metode pembayaran di atas (DANA, GOPAY, atau QRIS).</li>
+                <li>Salin nomor atau scan QRIS menggunakan aplikasi pembayaran Anda.</li>
+                <li>Transfer sesuai dengan total pembayaran yang tertera di invoice.</li>
+                <li>Setelah melakukan pembayaran, harap konfirmasi dengan mengirimkan bukti transfer.</li>
+                <li>Pesanan akan diproses setelah pembayaran dikonfirmasi.</li>
+            </ol>
+        </div>
+
+        <div class="footer">
+            <p>© 2023 Toko Klantong Nana. Terima kasih atas pembelian Anda!</p>
+            <p>Untuk pertanyaan, hubungi: 085169922985</p>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">
+        <span id="notification-text">Teks berhasil disalin!</span>
+    </div>
+
+    <script>
+        function copyToClipboard(elementId, label) {
+            const element = document.getElementById(elementId);
+            const text = element.textContent || element.innerText;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                showNotification(`${label} berhasil disalin!`);
+            }).catch(err => {
+                console.error('Gagal menyalin teks: ', err);
+                showNotification('Gagal menyalin teks');
+            });
+        }
+
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notification-text');
+            
+            notificationText.textContent = message;
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
